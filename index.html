@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>a little question ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#fce7ec;
+    --bg-2:#f7d6e2;
+    --bg-3:#f3e3ef;
+    --card:#fffaf6;
+    --ink:#6f5457;
+    --ink-soft:#9c8386;
+    --pink:#ee8fa8;
+    --pink-deep:#e2708f;
+    --lilac:#b697d6;
+    --lilac-deep:#a07fc9;
+    --heart:#e2637f;
+    --line:#f0dfe0;
+    --shadow:0 22px 55px rgba(197,140,158,.28);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html,body{height:100%;}
+
+  body{
+    font-family:'Quicksand',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 700px at 20% 0%, #fdeef1 0%, transparent 55%),
+      radial-gradient(1000px 800px at 100% 100%, #f4e4f0 0%, transparent 55%),
+      linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- floating hearts layers ---------- */
+  .hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1;}
+  .hearts.front{z-index:60;}
+  .fheart{
+    position:absolute;bottom:-48px;color:var(--heart);
+    animation:floatUp linear forwards;
+    will-change:transform,opacity;user-select:none;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0) rotate(0);opacity:0;}
+    12%{opacity:1;}
+    100%{transform:translateY(-116vh) translateX(var(--drift,0px)) rotate(38deg);opacity:0;}
+  }
+
+  /* ---------- screens ---------- */
+  .stage{position:relative;z-index:10;width:100%;max-width:440px;}
+  .screen{display:none;animation:pop .5s cubic-bezier(.2,.9,.3,1.2);}
+  .screen.active{display:block;}
+  @keyframes pop{
+    0%{opacity:0;transform:translateY(14px) scale(.97);}
+    100%{opacity:1;transform:translateY(0) scale(1);}
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:28px;
+    padding:34px 30px 32px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,.7);
+    text-align:center;
+  }
+
+  /* ---------- typography ---------- */
+  h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.2;color:var(--ink);}
+  .q{font-size:1.72rem;font-weight:700;margin:20px 4px 26px;}
+  .h-date{font-size:1.7rem;font-weight:700;margin:6px 0 22px;}
+  .h-food{font-size:1.6rem;font-weight:700;margin:6px 0 2px;}
+  .h-final{font-size:1.68rem;font-weight:700;text-transform:lowercase;margin:4px 6px 12px;}
+  .sub{font-family:'Quicksand';color:var(--ink-soft);font-weight:500;}
+  .vibe-sub{font-size:.95rem;letter-spacing:.02em;margin-bottom:22px;text-transform:lowercase;}
+  .ps{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1rem;
+      color:var(--ink-soft);text-transform:lowercase;line-height:1.5;margin:0 6px 20px;}
+
+  /* ---------- photo ---------- */
+  .photo{
+    width:118px;height:118px;margin:0 auto;border-radius:22px;
+    background:linear-gradient(160deg,#fbe4ea,#f3d3e0);
+    display:flex;align-items:center;justify-content:center;font-size:3.2rem;
+    box-shadow:0 10px 24px rgba(197,140,158,.3);overflow:hidden;
+    border:3px solid #fff;
+  }
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .emoji-row{font-size:1.9rem;letter-spacing:.15em;}
+
+  /* ---------- buttons ---------- */
+  .btns{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:64px;}
+  .btn{
+    font-family:'Quicksand';font-weight:600;font-size:1.05rem;color:#fff;
+    border:none;border-radius:999px;padding:14px 30px;cursor:pointer;
+    box-shadow:0 10px 22px rgba(226,112,143,.34);
+    transition:transform .18s ease, box-shadow .2s ease, filter .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{filter:brightness(.97);}
+  .btn-yes{background:linear-gradient(145deg,var(--pink),var(--pink-deep));}
+  .btn-yes:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(226,112,143,.42);}
+  .btn-no{background:linear-gradient(145deg,var(--lilac),var(--lilac-deep));
+          box-shadow:0 10px 22px rgba(160,127,201,.34);transition:transform .12s ease;}
+
+  .btn-wide{
+    display:block;width:100%;margin-top:22px;padding:15px;font-size:1.08rem;
+    background:linear-gradient(145deg,var(--pink),var(--pink-deep));
+  }
+  .btn-wide:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(226,112,143,.42);}
+
+  /* ---------- form fields ---------- */
+  .field{text-align:left;margin:16px 2px 0;}
+  .field label{display:block;font-weight:600;font-size:.98rem;margin-bottom:8px;color:var(--ink);}
+  .field input,.field select{
+    width:100%;font-family:'Quicksand';font-weight:500;font-size:1rem;color:var(--ink);
+    padding:13px 14px;border:1.6px solid var(--line);border-radius:14px;background:#fffdfb;
+    outline:none;transition:border-color .2s ease, box-shadow .2s ease;
+    -webkit-appearance:none;appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b697d6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;
+  }
+  .field input:focus,.field select:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(238,143,168,.16);}
+
+  /* ---------- food grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px;}
+  .tile{
+    background:#fffdfb;border:1.6px solid var(--line);border-radius:16px;
+    padding:16px 6px 12px;cursor:pointer;transition:all .16s ease;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tile:hover{transform:translateY(-3px);border-color:#f0c4d3;box-shadow:0 10px 20px rgba(197,140,158,.2);}
+  .tile .ic{font-size:1.9rem;line-height:1;}
+  .tile .nm{font-weight:600;font-size:.9rem;color:var(--ink);}
+  .tile.sel{border-color:var(--pink);background:#fff2f6;box-shadow:0 0 0 4px rgba(238,143,168,.16);transform:translateY(-2px);}
+
+  .final-hearts{font-size:1.35rem;letter-spacing:.35em;color:var(--heart);margin:8px 0 4px;}
+
+  .credit{margin-top:22px;font-size:.82rem;color:var(--ink-soft);font-weight:500;opacity:.8;}
+  .credit a{color:var(--pink-deep);text-decoration:none;}
+
+  @media (max-width:400px){
+    .card{padding:28px 20px;}
+    .q,.h-date{font-size:1.5rem;}
+    .h-final{font-size:1.5rem;}
+    .btn{padding:13px 26px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition-duration:.05s !important;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="hearts" id="ambient"></div>
+  <div class="hearts front" id="burst"></div>
+
+  <main class="stage">
+
+    <!-- ===== Screen 1: the question ===== -->
+    <section class="screen active" id="screen-ask">
+      <div class="card">
+        <div class="photo" id="photo"><span id="photo-emoji">🐶</span></div>
+        <h1 class="q" id="question">🌸 Will you go on a date with me? 🌸</h1>
+        <div class="btns">
+          <button class="btn btn-yes" id="yesBtn">YES ♥</button>
+          <button class="btn btn-no" id="noBtn">no 🐾</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Screen 2: pick a day & time ===== -->
+    <section class="screen" id="screen-date">
+      <div class="card">
+        <div class="emoji-row">📅 🐾</div>
+        <h2 class="h-date">So... when are you free?</h2>
+        <div class="field">
+          <label for="day">Pick a Day 📆</label>
+          <input type="date" id="day" />
+        </div>
+        <div class="field">
+          <label for="time">What Time? ⏰</label>
+          <select id="time">
+            <option value="" disabled selected>Select a time...</option>
+            <option>5:00 PM</option>
+            <option>5:30 PM</option>
+            <option>6:00 PM</option>
+            <option>6:30 PM</option>
+            <option>7:00 PM</option>
+            <option>7:30 PM</option>
+            <option>8:00 PM</option>
+            <option>9:00 PM</option>
+            <option>surprise me ♥</option>
+          </select>
+        </div>
+        <button class="btn btn-wide" id="dateBtn">set the date! ♥</button>
+      </div>
+    </section>
+
+    <!-- ===== Screen 3: what are we feeling ===== -->
+    <section class="screen" id="screen-food">
+      <div class="card">
+        <h2 class="h-food">What are we feeling? 🍽️</h2>
+        <p class="sub vibe-sub">pick your vibe</p>
+        <div class="grid" id="foodGrid">
+          <button class="tile" data-food="Pizza"><span class="ic">🍕</span><span class="nm">Pizza</span></button>
+          <button class="tile" data-food="Sushi"><span class="ic">🍣</span><span class="nm">Sushi</span></button>
+          <button class="tile" data-food="Burgers"><span class="ic">🍔</span><span class="nm">Burgers</span></button>
+          <button class="tile" data-food="Pasta"><span class="ic">🍝</span><span class="nm">Pasta</span></button>
+          <button class="tile" data-food="Tacos"><span class="ic">🌮</span><span class="nm">Tacos</span></button>
+          <button class="tile" data-food="Ramen"><span class="ic">🍜</span><span class="nm">Ramen</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Screen 4: the payoff ===== -->
+    <section class="screen" id="screen-final">
+      <div class="card">
+        <h2 class="h-final" id="finalHeading">glad you didn't say no. be ready by 6, i'm coming to get you 🚗</h2>
+        <p class="ps" id="finalPs">p.s. normal people text. i made a whole website for you. no big deal.</p>
+        <div class="final-hearts">♥ ♥ ♥ ♥ ♥</div>
+        <p class="credit" id="finalDetails"></p>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+/* =======================================================================
+   EDIT THIS BLOCK to make it yours ↓
+   ======================================================================= */
+const CONFIG = {
+  name:        "",          // their name, e.g. "Maddie". Leave "" to skip.
+  question:    "Will you go on a date with me?",
+  photoUrl:    "",          // paste a photo link here, or leave "" to use the emoji
+  photoEmoji:  "🐶",        // shown when photoUrl is empty
+  pickupTime:  "6",         // used in the final line: "be ready by 6"
+  finalPs:     "p.s. normal people text. i made a whole website for you. no big deal.",
+  echoPlans:   true         // show their chosen day / time / food on the last screen
+};
+/* ===================================================================== */
+
+const $ = (s) => document.querySelector(s);
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plans = { day:"", time:"", food:"" };
+
+/* ---- apply config ---- */
+(function applyConfig(){
+  const q = (CONFIG.name ? CONFIG.name + ", " : "") + CONFIG.question;
+  $('#question').textContent = "🌸 " + q + " 🌸";
+  if (CONFIG.photoUrl){
+    $('#photo').innerHTML = '<img src="'+CONFIG.photoUrl+'" alt="us" />';
+  } else {
+    $('#photo-emoji').textContent = CONFIG.photoEmoji;
+  }
+  $('#finalHeading').textContent =
+    "glad you didn't say no. be ready by " + CONFIG.pickupTime + ", i'm coming to get you 🚗";
+  $('#finalPs').textContent = CONFIG.finalPs;
+})();
+
+/* ---- screen switching ---- */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+/* ---- floating hearts ---- */
+function spawnHeart(layer, {size, dur, opacity} = {}){
+  const h = document.createElement('span');
+  h.className = 'fheart';
+  h.textContent = '♥';
+  h.style.left = (Math.random()*100) + '%';
+  h.style.fontSize = (size ?? (12 + Math.random()*22)) + 'px';
+  h.style.animationDuration = (dur ?? (5 + Math.random()*5)) + 's';
+  h.style.opacity = opacity ?? (0.5 + Math.random()*0.4);
+  h.style.setProperty('--drift', (Math.random()*120 - 60) + 'px');
+  layer.appendChild(h);
+  h.addEventListener('animationend', () => h.remove());
+}
+
+/* gentle ambient hearts on every screen */
+if (!reduce){
+  const ambient = $('#ambient');
+  setInterval(() => spawnHeart(ambient, {opacity:.35}), 1300);
+}
+
+/* quick celebratory burst */
+function heartBurst(n = 22){
+  if (reduce) return;
+  const layer = $('#burst');
+  for (let i=0;i<n;i++){
+    setTimeout(() => spawnHeart(layer, {size:16+Math.random()*20, dur:4+Math.random()*3, opacity:.9}), i*45);
+  }
+}
+
+/* ---- Screen 1: the runaway "no" ---- */
+let yesScale = 1, noScale = 1;
+const yesBtn = $('#yesBtn'), noBtn = $('#noBtn');
+
+function dodge(){
+  const pad = 12;
+  const bw = noBtn.offsetWidth, bh = noBtn.offsetHeight;
+  const maxX = Math.max(pad, window.innerWidth  - bw - pad);
+  const maxY = Math.max(pad, window.innerHeight - bh - pad);
+  const x = pad + Math.random() * (maxX - pad);
+  const y = pad + Math.random() * (maxY - pad);
+  noBtn.style.position = 'fixed';
+  noBtn.style.left = x + 'px';
+  noBtn.style.top  = y + 'px';
+  noScale = Math.max(noScale - 0.07, 0.5);
+  noBtn.style.transform = 'scale(' + noScale + ')';
+  yesScale = Math.min(yesScale + 0.13, 2.3);
+  yesBtn.style.transform = 'scale(' + yesScale + ')';
+}
+noBtn.addEventListener('mouseenter', dodge);
+noBtn.addEventListener('click', (e) => { e.preventDefault(); dodge(); });
+noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); }, {passive:false});
+
+yesBtn.addEventListener('click', () => { heartBurst(); show('#screen-date'); });
+
+/* ---- Screen 2: date + time ---- */
+$('#dateBtn').addEventListener('click', () => {
+  const day  = $('#day').value;
+  const time = $('#time').value;
+  if (!day || !time){
+    const btn = $('#dateBtn');
+    btn.textContent = 'pick a day & time first ♥';
+    btn.style.animation = 'pop .4s';
+    setTimeout(() => { btn.textContent = 'set the date! ♥'; btn.style.animation=''; }, 1400);
+    return;
+  }
+  plans.time = time;
+  // format the date nicely (e.g. Fri, Jul 4)
+  try{
+    const d = new Date(day + 'T00:00');
+    plans.day = d.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+  } catch(e){ plans.day = day; }
+  show('#screen-food');
+});
+
+/* ---- Screen 3: food ---- */
+$('#foodGrid').addEventListener('click', (e) => {
+  const tile = e.target.closest('.tile');
+  if (!tile) return;
+  document.querySelectorAll('.tile').forEach(t => t.classList.remove('sel'));
+  tile.classList.add('sel');
+  plans.food = tile.dataset.food;
+  setTimeout(finish, 480);
+});
+
+/* ---- Screen 4: payoff ---- */
+function finish(){
+  if (CONFIG.echoPlans){
+    const bits = [];
+    if (plans.day)  bits.push(plans.day);
+    if (plans.time) bits.push(plans.time);
+    if (plans.food) bits.push(plans.food.toLowerCase());
+    if (bits.length) $('#finalDetails').textContent = 'locked in: ' + bits.join(' · ') + ' ♥';
+  }
+  show('#screen-final');
+  if (!reduce){
+    const layer = $('#burst');
+    let count = 0;
+    const t = setInterval(() => {
+      spawnHeart(layer, {size:14+Math.random()*22, dur:5+Math.random()*4, opacity:.85});
+      if (++count > 26) clearInterval(t);
+    }, 200);
+  }
+}
+</script>
+</body>
+</html>
